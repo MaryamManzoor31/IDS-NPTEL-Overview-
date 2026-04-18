@@ -1,0 +1,1183 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);font-size:15px;color:var(--color-text-primary);line-height:1.6}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:600px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.sidebar{background:var(--color-background-secondary);border-right:0.5px solid var(--color-border-tertiary);padding:12px 8px;overflow-y:auto;max-height:600px}
+.sidebar-title{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.08em;padding:4px 8px 8px}
+.week-btn{display:block;width:100%;text-align:left;padding:7px 10px;border:none;background:transparent;cursor:pointer;border-radius:6px;font-size:13px;color:var(--color-text-secondary);line-height:1.3;margin-bottom:1px;transition:background 0.1s}
+.week-btn:hover{background:var(--color-background-primary)}
+.week-btn.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500}
+.week-num{display:inline-block;width:20px;font-size:11px;color:var(--color-text-tertiary)}
+.main{padding:0;overflow-y:auto;max-height:600px}
+.section-nav{display:flex;gap:4px;padding:12px 20px;border-bottom:0.5px solid var(--color-border-tertiary);flex-wrap:wrap;background:var(--color-background-primary);position:sticky;top:0;z-index:10}
+.sec-btn{padding:4px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:20px;font-size:12px;cursor:pointer;background:transparent;color:var(--color-text-secondary);transition:all 0.1s}
+.sec-btn:hover{border-color:var(--color-border-primary);color:var(--color-text-primary)}
+.sec-btn.active{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.content{padding:20px 24px}
+.week-header{margin-bottom:20px}
+.week-tag{font-size:11px;color:var(--color-text-tertiary);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px}
+.week-title{font-size:20px;font-weight:500;line-height:1.3}
+.section-content{animation:fadeIn 0.15s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.concept-block{border-left:3px solid var(--color-border-info);padding:12px 16px;background:var(--color-background-info);border-radius:0 8px 8px 0;margin:16px 0}
+.concept-block .label{font-size:11px;font-weight:500;color:var(--color-text-info);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.warn-block{border-left:3px solid var(--color-border-warning);padding:12px 16px;background:var(--color-background-warning);border-radius:0 8px 8px 0;margin:16px 0}
+.warn-block .label{font-size:11px;font-weight:500;color:var(--color-text-warning);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.success-block{border-left:3px solid var(--color-border-success);padding:12px 16px;background:var(--color-background-success);border-radius:0 8px 8px 0;margin:16px 0}
+.success-block .label{font-size:11px;font-weight:500;color:var(--color-text-success);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+code,pre{font-family:var(--font-mono);font-size:13px}
+.code-block{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:14px 16px;margin:14px 0;overflow-x:auto;line-height:1.6}
+.code-block .kw{color:#0070c9}
+.code-block .str{color:#c41a16}
+.code-block .cmt{color:var(--color-text-tertiary)}
+.code-block .op{color:#aa5d00}
+h3{font-size:15px;font-weight:500;margin:20px 0 8px;color:var(--color-text-primary)}
+h4{font-size:13px;font-weight:500;margin:14px 0 6px;color:var(--color-text-secondary)}
+p{margin:8px 0;color:var(--color-text-secondary);font-size:14px}
+ul,ol{padding-left:18px;margin:8px 0}
+li{margin:4px 0;color:var(--color-text-secondary);font-size:14px}
+.formula{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:10px 16px;margin:12px 0;font-family:var(--font-mono);font-size:13px;text-align:center}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.mini-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:12px}
+.mini-card h4{margin-top:0}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:500;margin-right:4px}
+.tag-blue{background:var(--color-background-info);color:var(--color-text-info)}
+.tag-green{background:var(--color-background-success);color:var(--color-text-success)}
+.tag-amber{background:var(--color-background-warning);color:var(--color-text-warning)}
+.tag-red{background:var(--color-background-danger);color:var(--color-text-danger)}
+table.data{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+table.data th{background:var(--color-background-secondary);padding:6px 10px;text-align:left;font-weight:500;border:0.5px solid var(--color-border-tertiary);font-size:12px}
+table.data td{padding:6px 10px;border:0.5px solid var(--color-border-tertiary)}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:20px 0}
+</style>
+
+<h2 class="sr-only">Database Systems — Interactive Study Guide covering all 12 weeks of the IIT Madras course</h2>
+
+<div class="layout">
+<div class="sidebar">
+  <div class="sidebar-title">Weeks</div>
+  <button class="week-btn active" onclick="selectWeek(1)"><span class="week-num">01</span> DBMS Fundamentals</button>
+  <button class="week-btn" onclick="selectWeek(2)"><span class="week-num">02</span> E/R Model</button>
+  <button class="week-btn" onclick="selectWeek(3)"><span class="week-num">03</span> Relational Model & RA</button>
+  <button class="week-btn" onclick="selectWeek(4)"><span class="week-num">04</span> Tuple Relational Calculus</button>
+  <button class="week-btn" onclick="selectWeek(5)"><span class="week-num">05</span> SQL — DDL & DML</button>
+  <button class="week-btn" onclick="selectWeek(6)"><span class="week-num">06</span> Advanced SQL</button>
+  <button class="week-btn" onclick="selectWeek(7)"><span class="week-num">07</span> Functional Dependencies</button>
+  <button class="week-btn" onclick="selectWeek(8)"><span class="week-num">08</span> Normal Forms</button>
+  <button class="week-btn" onclick="selectWeek(9)"><span class="week-num">09</span> File Organization & Indexing</button>
+  <button class="week-btn" onclick="selectWeek(10)"><span class="week-num">10</span> B⁺-Trees & RAID</button>
+  <button class="week-btn" onclick="selectWeek(11)"><span class="week-num">11</span> Query Processing</button>
+  <button class="week-btn" onclick="selectWeek(12)"><span class="week-num">12</span> Transactions & Recovery</button>
+</div>
+
+<div class="main" id="main">
+  <div class="section-nav" id="secnav"></div>
+  <div class="content" id="content"></div>
+</div>
+</div>
+
+<script>
+const weeks = {
+1:{
+  title:"DBMS Fundamentals & Architecture",
+  sections:[
+    {
+      title:"What & Why",
+      html:`<div class="week-header"><div class="week-tag">Week 1</div><div class="week-title">DBMS Fundamentals & Architecture</div></div>
+<h3>Why not just use files?</h3>
+<p>The OS file system stores data as flat files, but this approach breaks down at scale for several fundamental reasons:</p>
+<div class="two-col">
+<div class="mini-card">
+<h4>File System Problems</h4>
+<ul>
+<li>Data redundancy — same data duplicated in multiple files</li>
+<li>Inconsistency — updates in one file don't reflect elsewhere</li>
+<li>No standard query mechanism — must hard-code access patterns</li>
+<li>Concurrency is developer's problem — no built-in locking</li>
+<li>Recovery after crash is manual</li>
+</ul>
+</div>
+<div class="mini-card">
+<h4>DBMS Advantages</h4>
+<ul>
+<li>Separation of data and metadata (program-data independence)</li>
+<li>Single source of truth — no redundancy</li>
+<li>Standard SQL for any query (ad-hoc)</li>
+<li>Built-in concurrency control</li>
+<li>Automatic recovery management</li>
+</ul>
+</div>
+</div>
+<div class="concept-block"><div class="label">Core Definition</div>A <strong>DBMS</strong> is general-purpose software that enables: creation of large disk-resident databases, efficient querying, concurrent multi-user access, and guaranteed availability despite failures. The data itself is stored permanently on disk; the DBMS manages all interaction with it.</div>`
+    },
+    {
+      title:"3-Schema Architecture",
+      html:`<h3>Three-Schema Architecture (ANSI/SPARC)</h3>
+<p>The DBMS presents data at three distinct levels of abstraction, each hiding details from the level above it. This is the conceptual foundation of modern DBMSs.</p>
+<div class="concept-block"><div class="label">Physical Level</div>Describes <em>how</em> data is actually stored on disk — record formats, B+-tree indexes, heap files, RAID arrays. Only the DBA and storage engine need to know this level.</div>
+<div class="concept-block"><div class="label">Logical Level (Conceptual Schema)</div>Describes the <em>entire logical structure</em> of the database — all tables, their attributes, domains, keys, and foreign keys — without any physical storage details. This is the relational schema. Application programmers work at this level.</div>
+<div class="concept-block"><div class="label">View Level (External Schema)</div>Multiple customized <em>views</em> of subsets of the database, tailored to specific user groups. A payroll view shows salary data; an HR view shows departmental data — both derived from the same underlying logical schema.</div>
+<h3>Data Independence — the critical guarantee</h3>
+<p>The whole point of this layered architecture is <strong>data independence</strong>: changes at one level should not require rewriting programs at a higher level.</p>
+<div class="two-col">
+<div class="mini-card">
+<h4>Physical Independence</h4>
+<p>Modify storage structures (add index, change file organization) without altering the logical schema or any application programs. The application doesn't care if data is in a B+-tree or a hash file.</p>
+</div>
+<div class="mini-card">
+<h4>Logical Independence</h4>
+<p>Add new tables, add new attributes, or restructure the logical schema without breaking existing views or application programs. Harder to achieve in practice — views must be redefined if base tables change.</p>
+</div>
+</div>
+<div class="warn-block"><div class="label">Common Misconception</div>Logical independence is much harder than physical independence. In practice, restructuring tables breaks dependent views and stored procedures. This is why schema design up-front matters so much.</div>`
+    },
+    {
+      title:"Data Models",
+      html:`<h3>Hierarchy of Data Models</h3>
+<p>Data models exist at different levels of abstraction, each suited to a different stage of database design.</p>
+<table class="data">
+<tr><th>Model Type</th><th>Example</th><th>Purpose</th><th>Audience</th></tr>
+<tr><td>Conceptual</td><td>Entity-Relationship (E/R)</td><td>Capture requirements, model real-world semantics</td><td>Enterprise managers, analysts</td></tr>
+<tr><td>Representational</td><td>Relational Model</td><td>Logical structure — tables, keys, FKs</td><td>Application programmers, DBAs</td></tr>
+<tr><td>Physical</td><td>Record formats, B+-trees</td><td>Actual disk storage structures</td><td>RDBMS engine, DBAs</td></tr>
+</table>
+<div class="concept-block"><div class="label">Design Flow</div>Requirements → E/R diagram → Relational schema (via mapping rules) → Physical implementation. Each stage refines the previous. The relational schema is derived from the E/R diagram — NOT the other way around.</div>
+<h3>RDBMS Architecture Components</h3>
+<ul>
+<li><strong>DDL Compiler</strong> — processes CREATE TABLE, ALTER, DROP statements; updates metadata</li>
+<li><strong>Query Compiler + Optimizer</strong> — parses SQL, generates and chooses optimal execution plan</li>
+<li><strong>Transaction Manager</strong> — coordinates ACID properties for concurrent transactions</li>
+<li><strong>Buffer Manager</strong> — manages the in-memory buffer pool; decides when to read/write disk blocks</li>
+<li><strong>Recovery Manager</strong> — maintains the log; restores consistent state after crashes</li>
+</ul>`
+    },
+    {
+      title:"Users & Roles",
+      html:`<h3>Roles in a Database System</h3>
+<table class="data">
+<tr><th>Role</th><th>Interaction</th><th>Knowledge Required</th></tr>
+<tr><td>Naive Users</td><td>GUI forms for data entry/lookup (e.g., bank teller)</td><td>None — completely abstracted</td></tr>
+<tr><td>Application Programmers</td><td>Write programs using embedded SQL or JDBC</td><td>Relational schema, SQL</td></tr>
+<tr><td>Sophisticated Users / Analysts</td><td>Direct SQL queries for complex analysis</td><td>SQL, relational algebra concepts</td></tr>
+<tr><td>Database Administrator (DBA)</td><td>Schema design, access control, monitoring, tuning</td><td>All levels including physical</td></tr>
+</table>
+<h3>DBA Responsibilities (in detail)</h3>
+<ul>
+<li>Designing the logical schema — table structures, constraints, foreign keys</li>
+<li>Creating and managing physical storage (indexes, partitioning)</li>
+<li>Granting and revoking access permissions</li>
+<li>Monitoring performance and query plans</li>
+<li>Managing backup/recovery procedures</li>
+<li>Acquiring hardware/software resources</li>
+</ul>
+<div class="warn-block"><div class="label">What DBA does NOT do</div>The DBA is not responsible for populating data records — that is the job of application programs and end-users. This is a common trick question.</div>`
+    }
+  ]
+},
+2:{
+  title:"Entity-Relationship Model",
+  sections:[
+    {
+      title:"Entities & Attributes",
+      html:`<div class="week-header"><div class="week-tag">Week 2</div><div class="week-title">Entity-Relationship Model</div></div>
+<h3>Core Concepts</h3>
+<p>The E/R model, proposed by Peter P. Chen in the 1970s, is the standard <em>conceptual-level</em> data model. It's expressive enough for system building but readable by non-technical stakeholders.</p>
+<div class="concept-block"><div class="label">Entity</div>A distinguishable "thing" — animate or inanimate — with independent existence. Examples: a specific student (CS04B001), a particular course (CS635), a room (BSB-361). An <strong>entity set</strong> (or entity type) is the collection of all similar entities — e.g., the set of all students.</div>
+<h3>Attribute Types — go deep here</h3>
+<div class="two-col">
+<div class="mini-card"><h4>Simple (Atomic)</h4><p>Indivisible value. <code>RollNo</code>, <code>PhoneNumber</code>. Most attributes are simple.</p></div>
+<div class="mini-card"><h4>Composite</h4><p>Has internal components. <code>Qualification</code> → {DegreeName, Year, UniversityName}. The composite attribute's domain = cross-product of component domains.</p></div>
+<div class="mini-card"><h4>Derived</h4><p>Computable from another attribute. <code>Age</code> derived from <code>DateOfBirth</code>. Stored as dashed ellipse — typically NOT stored, computed on demand.</p></div>
+<div class="mini-card"><h4>Multi-valued</h4><p>Takes a SET of values, not one. <code>EmailAddress</code>, <code>PreviousDegrees</code>. Shown as double ellipse. Requires a separate table in the relational model.</p></div>
+</div>
+<h3>Keys</h3>
+<p>A <strong>key</strong> is an attribute (or minimal set of attributes) whose values uniquely identify every entity in the entity set across ALL possible instances — not just the current one. Keys are semantic constraints determined by meaning, not observed data.</p>
+<div class="warn-block"><div class="label">Critical Point</div>You cannot determine keys from a single data instance. If two students happen to share a name right now, that doesn't mean Name is not a key — but if the domain semantics allow two students to share a name, then Name is definitely not a key. The constraint must hold for ALL future instances.</div>`
+    },
+    {
+      title:"Relationships",
+      html:`<h3>Relationships</h3>
+<p>A relationship is an association between two or more entities. A <strong>relationship type</strong> (or relationship set) is the collection of all such associations.</p>
+<h3>Degree</h3>
+<ul>
+<li><strong>Binary</strong> — between 2 entity sets (most common)</li>
+<li><strong>Ternary</strong> — between 3 entity sets (e.g., Student-Course-Semester)</li>
+<li><strong>n-ary</strong> — n entity sets</li>
+</ul>
+<h3>Cardinality Ratios (for binary relationships)</h3>
+<table class="data">
+<tr><th>Ratio</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>1:1</td><td>Each entity in A relates to at most one in B, and vice versa</td><td>Person — Passport</td></tr>
+<tr><td>1:N</td><td>One entity in A can relate to many in B; each entity in B to at most one in A</td><td>Department — Employees</td></tr>
+<tr><td>N:1</td><td>Symmetric of 1:N from the other direction</td><td>Employees — Department</td></tr>
+<tr><td>M:N</td><td>Many entities on both sides</td><td>Students — Courses</td></tr>
+</table>
+<h3>Participation Constraints</h3>
+<div class="two-col">
+<div class="mini-card"><h4>Total Participation</h4><p>Every entity in the entity set must participate in at least one relationship instance. Drawn as a <strong>double line</strong> in the ER diagram. Translates to NOT NULL constraints or mandatory foreign keys.</p></div>
+<div class="mini-card"><h4>Partial Participation</h4><p>Some entities may not participate in any relationship. The default. Drawn as a single line.</p></div>
+</div>
+<h3>Min-Max Notation</h3>
+<p>More precise than cardinality ratios alone. A label (min, max) on each side of the relationship specifies: the minimum and maximum number of times an entity in that set participates.</p>
+<div class="formula">(0, 1) means: participates in minimum 0, maximum 1 relationship instances<br>(1, N) means: participates in minimum 1, maximum N relationship instances</div>
+<div class="concept-block"><div class="label">Exam Trap</div>In the "WorksFor" relationship between Employee and Company (full-time job): the label on the Employee side is (1,1) — each employee works for exactly one company. The label on the Company side is (1,N) — each company has at least one employee. So the cardinality ratio for Employee:Company is N:1.</div>`
+    },
+    {
+      title:"Weak Entities",
+      html:`<h3>Weak Entity Sets</h3>
+<div class="concept-block"><div class="label">Definition</div>A weak entity set is one whose members cannot be uniquely identified by their own attributes alone — they depend on a <strong>strong (owner) entity</strong> for their existence and identification.</div>
+<p>Properties of weak entities:</p>
+<ul>
+<li>No key attribute of their own — only a <strong>partial key</strong> (discriminator)</li>
+<li>Associated with owner via an <strong>identifying relationship</strong> (drawn as double diamond)</li>
+<li>The owner does not need to be a strong entity — it can be another weak entity</li>
+<li>Drawn as a double rectangle in ER diagrams</li>
+</ul>
+<p>The key of a weak entity = partial key + primary key of owner entity.</p>
+<div class="warn-block"><div class="label">Common Error</div>"The owner of a weak entity is always a strong entity" — this is FALSE. A weak entity's owner can itself be a weak entity. For example, a loan-payment is a weak entity owned by a loan, which may itself be a weak entity owned by a customer.</div>
+<h3>When to use weak entity vs. composite multi-valued attribute?</h3>
+<p>Use a weak entity when the "thing" needs to participate in other relationships on its own. Use a composite multi-valued attribute when the data only needs to be recorded in context of the parent entity and will never participate in relationships independently.</p>
+<p>Example: Course sections can be modeled as a weak entity of Course (owner) if sections need to relate to other entities like Teaching or Enrollment. If sections only need name/number recorded, a composite multi-valued attribute suffices.</p>`
+    },
+    {
+      title:"ER Diagram Notation",
+      html:`<h3>Complete ER Diagram Notation Reference</h3>
+<table class="data">
+<tr><th>Symbol</th><th>Represents</th></tr>
+<tr><td>Rectangle</td><td>Strong entity set</td></tr>
+<tr><td>Double rectangle</td><td>Weak entity set</td></tr>
+<tr><td>Diamond</td><td>Relationship type</td></tr>
+<tr><td>Double diamond</td><td>Identifying relationship (for weak entity)</td></tr>
+<tr><td>Ellipse</td><td>Simple attribute</td></tr>
+<tr><td>Double ellipse</td><td>Multi-valued attribute</td></tr>
+<tr><td>Dashed ellipse</td><td>Derived attribute</td></tr>
+<tr><td>Ellipse connected to ellipse</td><td>Composite attribute (components hang off it)</td></tr>
+<tr><td>Underlined attribute in ellipse</td><td>Key attribute</td></tr>
+<tr><td>Double line to relationship</td><td>Total participation</td></tr>
+<tr><td>Single line to relationship</td><td>Partial participation</td></tr>
+</table>
+<h3>Design Choices</h3>
+<h4>Attribute vs. Relationship</h4>
+<p>If a "thing" is already an entity in your model (like Department), it's better to model its connection to another entity as a relationship, not an attribute. This avoids redundancy and preserves referential integrity.</p>
+<h4>Recursive Relationships</h4>
+<p>An entity set can have a relationship with itself. Example: Course is-prerequisite-of Course. Each role in the relationship must be labeled (e.g., "prerequisite" and "successor") to disambiguate.</p>`
+    }
+  ]
+},
+3:{
+  title:"Relational Model & Relational Algebra",
+  sections:[
+    {
+      title:"Relational Model",
+      html:`<div class="week-header"><div class="week-tag">Week 3</div><div class="week-title">Relational Model & Relational Algebra</div></div>
+<h3>The Relational Model — Codd's Contribution</h3>
+<p>Proposed by Edgar F. Codd (IBM) in the early 1970s (Turing Award, 1981). Elegant mathematical foundation: a relation is simply a subset of a Cartesian product of domains.</p>
+<div class="concept-block"><div class="label">Relation Scheme vs. Relation Instance</div>The <strong>scheme</strong> R(A₁:D₁, A₂:D₂, ..., Aₘ:Dₘ) is the static description — attribute names and their domains. An <strong>instance</strong> r is a finite set of tuples conforming to the scheme. Instances change; schemes rarely do.</div>
+<h3>Keys — precise definitions</h3>
+<table class="data">
+<tr><th>Key Type</th><th>Definition</th><th>Constraint</th></tr>
+<tr><td>Superkey</td><td>Any set of attributes whose values uniquely identify a tuple</td><td>Can be non-minimal</td></tr>
+<tr><td>Candidate Key</td><td>A minimal superkey — no proper subset is also a key</td><td>Multiple may exist</td></tr>
+<tr><td>Primary Key</td><td>One candidate key chosen for indexing / reference</td><td>Exactly one per relation; attributes cannot be NULL</td></tr>
+<tr><td>Foreign Key</td><td>Attributes in R₁ whose values reference the primary key of R₂</td><td>Zero or more per relation</td></tr>
+</table>
+<div class="warn-block"><div class="label">Important Distinction</div>A foreign key is NOT necessarily a key of the referencing table. In the <code>enrollment(rollNo, courseId, sem, year, grade)</code> relation, <code>rollNo</code> is a foreign key referencing <code>student</code>, but it's only part of the primary key of enrollment, not the whole key.</div>
+<h3>Integrity Constraints</h3>
+<ul>
+<li><strong>Domain constraints</strong>: Every attribute value must belong to the declared domain (atomic values only — 1NF)</li>
+<li><strong>Key constraints</strong>: No two tuples in an instance have identical values for any key; key attributes cannot be NULL</li>
+<li><strong>Entity integrity</strong>: Primary key attributes cannot be NULL</li>
+<li><strong>Referential integrity (RIC)</strong>: For FK F in R₁ referencing PK K of R₂: every tuple in R₁ either has F = NULL or F equals some K-value in R₂. No dangling references.</li>
+</ul>`
+    },
+    {
+      title:"Basic RA Operators",
+      html:`<h3>Relational Algebra</h3>
+<p>RA is a <em>procedural</em> query language — you specify HOW to get the result. Every RA expression takes relations as input and produces a new relation as output. SQL is internally compiled to RA expressions.</p>
+<h3>Select (σ) — Horizontal filter</h3>
+<div class="formula">σ_θ(r) — selects tuples from r that satisfy condition θ</div>
+<ul>
+<li>Result has the same schema as input r</li>
+<li>Commutative: σ_c1(σ_c2(r)) = σ_c2(σ_c1(r))</li>
+<li>Conditions can use: =, ≠, &lt;, ≤, &gt;, ≥ and AND, OR, NOT</li>
+</ul>
+<div class="code-block">-- Professors who joined between 1980 and 1985:
+σ_(startYear≥1980 ∧ startYear≤1985) (professor)</div>
+<h3>Project (π) — Vertical filter</h3>
+<div class="formula">π_(A1,A2,...,Ak)(r) — keeps only listed attributes</div>
+<ul>
+<li>Result schema = {A1, ..., Ak}</li>
+<li>Duplicates eliminated — result is a SET</li>
+<li>If L contains a key of r: |result| = |r|; otherwise |result| ≤ |r|</li>
+</ul>
+<div class="code-block">-- Names of M.S. students:
+π_name (σ_(degree='M.S.') (student))</div>
+<h3>Set Operations — require union compatibility</h3>
+<p>Two relations R₁, R₂ are <strong>union-compatible</strong> if: they have the same number of attributes, and corresponding attributes have the same domains. Attribute names do NOT need to match.</p>
+<div class="two-col">
+<div class="mini-card"><h4>Union (∪)</h4><p>All tuples in R₁ or R₂. Duplicates removed.</p></div>
+<div class="mini-card"><h4>Intersection (∩)</h4><p>Tuples in both R₁ and R₂.</p></div>
+<div class="mini-card"><h4>Difference (−)</h4><p>Tuples in R₁ not in R₂.</p></div>
+<div class="mini-card"><h4>Cross Product (×)</h4><p>All combinations of tuples. If R₁ has s tuples and R₂ has t, result has s×t tuples.</p></div>
+</div>`
+    },
+    {
+      title:"Join & Division",
+      html:`<h3>Join Operations</h3>
+<div class="concept-block"><div class="label">Theta Join (⋈_θ)</div>r₁ ⋈_θ r₂ = σ_θ(r₁ × r₂). Combines tuples from two relations where join condition θ holds. θ uses comparisons between attributes of R₁ and R₂.</div>
+<div class="concept-block"><div class="label">Equi-Join</div>Theta join where only equality comparisons are used.</div>
+<div class="concept-block"><div class="label">Natural Join (⋈)</div>Equi-join on ALL common attributes, with duplicate columns removed. Schema of result = R₁ ∪ (R₂ − common_attrs). Only one copy of common attributes retained.</div>
+<h3>Outer Joins — preserve non-matching tuples</h3>
+<table class="data">
+<tr><th>Type</th><th>Preserves</th><th>Fills missing with</th></tr>
+<tr><td>Left Outer Join (⟕)</td><td>All tuples in left relation r₁</td><td>NULL for R₂ attributes</td></tr>
+<tr><td>Right Outer Join (⟖)</td><td>All tuples in right relation r₂</td><td>NULL for R₁ attributes</td></tr>
+<tr><td>Full Outer Join (⟗)</td><td>All tuples in both r₁ and r₂</td><td>NULL for missing attributes on either side</td></tr>
+</table>
+<h3>Division (÷) — "for all" queries</h3>
+<div class="concept-block"><div class="label">Definition</div>r ÷ s produces a relation on schema R−S. A tuple t is in the result iff for every tuple tₛ in s, there exists a tuple in r combining t with tₛ. Requires S ⊂ R.</div>
+<p>Classic use: "Find students who enrolled in ALL courses in the CS department"</p>
+<div class="code-block">studEnroll ← π_rollNo,courseId (student ⋈ enrollment)
+csCourses  ← π_courseId (σ_(dname='CS') (course ⋈_deptId=deptNo dept))
+result     ← studEnroll ÷ csCourses</div>
+<h3>Complete Set of Operators</h3>
+<p>The minimal complete set is {σ, π, ×, ∪, −}. All other operators can be derived:</p>
+<ul>
+<li>Intersection: r₁ ∩ r₂ = r₁ − (r₁ − r₂)</li>
+<li>Join: r₁ ⋈_θ r₂ = σ_θ(r₁ × r₂)</li>
+<li>Division: expressed using π, ×, and −</li>
+</ul>`
+    },
+    {
+      title:"ER → Relational Mapping",
+      html:`<h3>Converting E/R Diagrams to Relational Schemas</h3>
+<h3>Strong Entity Sets</h3>
+<p>Create a table with all simple attributes and simple components of composite attributes. Multi-valued attributes get their own separate table. Primary key of entity becomes primary key of table.</p>
+<h3>Weak Entity Sets</h3>
+<p>Table includes: all attributes of weak entity + primary key attributes of owner entity. The owner's PK attributes become a foreign key. Primary key of the weak entity's table = partial key + owner's PK.</p>
+<h3>Relationships</h3>
+<table class="data">
+<tr><th>Cardinality</th><th>Approach</th></tr>
+<tr><td>1:1</td><td>Include PK of one entity as FK in the other's table (prefer the side with total participation to avoid NULLs). Can merge both into one table if both participate totally.</td></tr>
+<tr><td>1:N</td><td>Include PK of the "1" side as FK in the "N" side table. Also include any relationship attributes in the "N" side.</td></tr>
+<tr><td>M:N</td><td>Create a new table for the relationship. Include PKs of both entity tables as FKs. Their combination is the PK of the new table. Include any relationship attributes.</td></tr>
+</table>
+<div class="concept-block"><div class="label">Multi-valued Attributes</div>Always need a separate table. Columns: the multi-valued attribute + the PK of the entity. Together they form the primary key of this new table.</div>
+<div class="success-block"><div class="label">Example</div>Student enrolls-in Course (M:N):<br><code>enrollment(rollNo → FK student, courseId → FK course, sem, year, grade)</code><br>PK = {rollNo, courseId, sem, year} if a student can re-enroll in different semesters.</div>`
+    }
+  ]
+},
+4:{
+  title:"Tuple Relational Calculus",
+  sections:[
+    {
+      title:"TRC Basics",
+      html:`<div class="week-header"><div class="week-tag">Week 4</div><div class="week-title">Tuple Relational Calculus</div></div>
+<h3>Procedural vs. Declarative</h3>
+<p>Relational Algebra is procedural — you specify step-by-step HOW to compute the result. Tuple Relational Calculus (TRC) is <strong>declarative</strong> — you specify WHAT conditions the result must satisfy, not how to find it. This makes TRC easier for non-experts.</p>
+<div class="concept-block"><div class="label">TRC Query Form</div>{ t.A₁, t.A₂, ... | φ(t, t₁, t₂, ...) }<br>Left of | : output attributes. Right of | : condition that must hold.</div>
+<h3>Tuple Variables and Range Relations</h3>
+<p>A <strong>tuple variable</strong> is associated with a range relation and takes tuples from that relation as values. If <code>s</code> is a tuple variable over the student relation, then <code>student(s)</code> is a predicate that is true iff <code>s</code> is currently a tuple in the student instance.</p>
+<div class="code-block">-- All female students in department 2:
+{s.rollNo, s.name | student(s) ∧ s.sex='F' ∧ s.deptNo=2}</div>
+<h3>Atomic Formulas</h3>
+<ul>
+<li><code>r(t)</code> — true if tuple variable t is currently in relation r</li>
+<li><code>t1.Ai compOp t2.Aj</code> — compare attribute values across tuples</li>
+<li><code>t.Ai compOp c</code> — compare attribute value to constant</li>
+</ul>
+<h3>Composite Formulas</h3>
+<ul>
+<li>F₁ ∧ F₂, F₁ ∨ F₂, ¬F₁ — boolean operators</li>
+<li>(∃t)(F) — existential quantification: F is true for some tuple t</li>
+<li>(∀t)(F) — universal quantification: F is true for all tuples t</li>
+</ul>
+<h3>Free vs. Bound Variables</h3>
+<div class="two-col">
+<div class="mini-card"><h4>Free Variable</h4><p>Not quantified — appears on the LEFT side of | and can also appear on the right. The output attributes are specified via free variables.</p></div>
+<div class="mini-card"><h4>Bound Variable</h4><p>Quantified with ∃ or ∀ on the right side of |. Cannot appear on the left side. Used only to express conditions.</p></div>
+</div>`
+    },
+    {
+      title:"Query Examples",
+      html:`<h3>TRC Query Examples (Advanced)</h3>
+<h4>Existential quantification — "at least one"</h4>
+<div class="code-block">-- Students in the Maths department:
+{s.rollNo, s.name | student(s) ∧
+  (∃d)(department(d) ∧ d.name='Maths' ∧ d.deptId = s.deptNo)}
+
+<span class="cmt">-- s is FREE (appears on left), d is BOUND (∃-quantified)</span></div>
+<h4>Negation — "does not exist"</h4>
+<div class="code-block">-- Departments with no female students:
+{d.name | department(d) ∧
+  ¬(∃s)(student(s) ∧ s.sex='F' ∧ s.deptNo = d.deptId)}</div>
+<h4>Universal quantification — "for all"</h4>
+<div class="code-block">-- Students who got S in ALL enrolled courses:
+{s.name | student(s) ∧
+  (∀e)((enrollment(e) ∧ e.rollNo = s.rollNo) → e.grade='S')}
+
+<span class="cmt">-- The implication: if e is an enrollment of s, then grade must be S.
+-- For students NOT enrolled in any course, the LHS is always false,
+-- so the implication is vacuously true for all e. Careful with edge cases!</span></div>
+<h4>Complex: enrolled for every course taught by a professor</h4>
+<div class="code-block">-- Students enrolled in every course taught by Prof Ramanujam:
+{s.rollNo | student(s) ∧
+  (∀c)(course(c) ∧
+    ((∃t)(∃p)(teaching(t) ∧ professor(p) ∧
+      t.courseId=c.courseId ∧ p.name='Ramanujam' ∧
+      p.empId=t.empId))
+  →
+    (∃e)(enrollment(e) ∧
+      e.courseId=c.courseId ∧ e.rollNo=s.rollNo))}</div>
+<div class="concept-block"><div class="label">Reading the universal query</div>For every course c: IF Ramanujam teaches c, THEN s is enrolled in c. The → is material implication. For courses Ramanujam doesn't teach, the antecedent is false, so the implication is vacuously true — only Ramanujam's courses matter.</div>`
+    },
+    {
+      title:"Safety & Expressive Power",
+      html:`<h3>Unsafe TRC Expressions</h3>
+<div class="warn-block"><div class="label">Dangerous</div>The query { s.rollNo | ¬student(s) } asks for all tuple values that are NOT in the student relation — infinitely many tuples! This is an <strong>unsafe expression</strong>.</div>
+<p>An expression is <strong>unsafe</strong> if its result could use values not present in any database instance. Unsafe expressions must be avoided. A TRC expression is safe if the result only contains values from the "domain of the query" — values that appear in the database.</p>
+<h3>Equivalence: TRC ≡ Relational Algebra</h3>
+<div class="success-block"><div class="label">Fundamental Result</div>Safe TRC and Relational Algebra have exactly the same expressive power — they are equivalent. Any query expressible in one can be expressed in the other. Both are equally powerful and have the same limitations.</div>
+<h3>What neither can express</h3>
+<p>Both TRC and RA cannot express <strong>transitive closure</strong> queries — finding all direct and indirect pre-requisites of a course, or all subordinates of an employee in a hierarchy. You'd need recursion (available in SQL3 via WITH RECURSIVE) or application-level looping for such queries.</p>`
+    }
+  ]
+},
+5:{
+  title:"SQL — DDL & DML",
+  sections:[
+    {
+      title:"SQL Overview",
+      html:`<div class="week-header"><div class="week-tag">Week 5</div><div class="week-title">SQL — DDL & DML</div></div>
+<h3>SQL Standard Components</h3>
+<ul>
+<li><strong>DDL</strong> — Data Definition Language: CREATE, ALTER, DROP</li>
+<li><strong>DML</strong> — Data Manipulation Language: SELECT, INSERT, UPDATE, DELETE</li>
+<li><strong>Embedded SQL / Dynamic SQL</strong> — SQL embedded in host language programs</li>
+<li><strong>Transaction Control</strong> — COMMIT, ROLLBACK, SAVEPOINT</li>
+<li><strong>Authorization</strong> — GRANT, REVOKE</li>
+</ul>
+<h3>Creating Tables</h3>
+<div class="code-block"><span class="kw">CREATE TABLE</span> students (
+  rollNo    <span class="kw">CHAR</span>(8)     <span class="kw">NOT NULL</span>,
+  name      <span class="kw">VARCHAR</span>(15) <span class="kw">NOT NULL</span>,
+  degree    <span class="kw">CHAR</span>(5),
+  year      <span class="kw">SMALLINT</span>,
+  sex       <span class="kw">CHAR</span>        <span class="kw">NOT NULL</span>,
+  deptNo    <span class="kw">SMALLINT</span>,
+  advisor   <span class="kw">CHAR</span>(6),
+
+  <span class="kw">PRIMARY KEY</span>(rollNo),
+
+  <span class="kw">FOREIGN KEY</span>(deptNo) <span class="kw">REFERENCES</span> department(deptId)
+    <span class="kw">ON DELETE SET NULL ON UPDATE CASCADE</span>,
+
+  <span class="kw">FOREIGN KEY</span>(advisor) <span class="kw">REFERENCES</span> professor(empId)
+    <span class="kw">ON DELETE SET NULL ON UPDATE CASCADE</span>
+);</div>
+<h3>Referential Integrity Actions</h3>
+<table class="data">
+<tr><th>Action</th><th>On DELETE of referenced tuple</th><th>On UPDATE of referenced key</th></tr>
+<tr><td>SET NULL</td><td>FK attribute set to NULL in referencing tuple</td><td>Same</td></tr>
+<tr><td>SET DEFAULT</td><td>FK attribute set to declared default value</td><td>Same</td></tr>
+<tr><td>CASCADE</td><td>Delete the referencing tuple(s) too</td><td>Update FK to match new key value</td></tr>
+<tr><td>RESTRICT (default)</td><td>Reject the delete if referencing tuples exist</td><td>Reject the update</td></tr>
+</table>`
+    },
+    {
+      title:"SELECT Queries",
+      html:`<h3>Basic SELECT Semantics</h3>
+<div class="code-block"><span class="kw">SELECT</span> A₁, A₂, ..., Aₘ
+<span class="kw">FROM</span> R₁, R₂, ..., Rₚ
+<span class="kw">WHERE</span> θ</div>
+<p>Conceptually equivalent to: <code>π_(A1..Am)(σ_θ(R1 × R2 × ... × Rp))</code></p>
+<p>The result is a <strong>multiset (bag)</strong> of tuples, NOT a set — duplicates are preserved unless DISTINCT is specified. This differs fundamentally from relational algebra, which always produces sets.</p>
+<div class="code-block"><span class="cmt">-- Students and their advisors in CSE dept</span>
+<span class="kw">SELECT</span> s.rollNo, s.name, f.name <span class="kw">AS</span> advisorName, f.phone
+<span class="kw">FROM</span> student <span class="kw">AS</span> s, professor <span class="kw">AS</span> f
+<span class="kw">WHERE</span> s.advisor = f.empId <span class="kw">AND</span> s.deptNo = 3;</div>
+<h3>Subqueries and IN</h3>
+<div class="code-block"><span class="cmt">-- Students with a female advisor:</span>
+<span class="kw">SELECT</span> s.rollNo, s.name
+<span class="kw">FROM</span> student s
+<span class="kw">WHERE</span> s.advisor <span class="kw">IN</span>
+  (<span class="kw">SELECT</span> empId <span class="kw">FROM</span> professor <span class="kw">WHERE</span> sex = <span class="str">'F'</span>);</div>
+<h3>Set Comparison Operators: ANY / ALL</h3>
+<div class="code-block"><span class="cmt">-- Most senior professor(s):</span>
+<span class="kw">SELECT</span> p.empId, p.name
+<span class="kw">FROM</span> professor p
+<span class="kw">WHERE</span> p.startYear &lt;= <span class="kw">ALL</span> (<span class="kw">SELECT DISTINCT</span> startYear <span class="kw">FROM</span> professor);</div>
+<div class="concept-block"><div class="label">Operator Equivalences</div>IN = ANY with =<br>NOT IN = &lt;&gt; ALL<br>EXISTS(S) = true if S has at least one tuple</div>
+<h3>Correlated vs Uncorrelated Subqueries</h3>
+<div class="two-col">
+<div class="mini-card"><h4>Uncorrelated</h4><p>Inner query result is independent of the outer query's current tuple. Computed once. More efficient.</p></div>
+<div class="mini-card"><h4>Correlated</h4><p>Inner query references attributes of the outer query. Must be re-evaluated for each outer tuple. Required for EXISTS patterns.</p></div>
+</div>`
+    },
+    {
+      title:"Universal Quantifier",
+      html:`<h3>Universal Quantification in SQL</h3>
+<p>SQL has no FORALL operator. To express "for every x, P(x)" you rewrite using double negation:</p>
+<div class="formula">"for every x, P(x)" ≡ "there does NOT exist x such that NOT P(x)"</div>
+<div class="code-block"><span class="cmt">-- Students enrolled in EVERY course taught by Prof Ramanujam:</span>
+<span class="kw">SELECT</span> s.rollNo, s.name
+<span class="kw">FROM</span> student s
+<span class="kw">WHERE NOT EXISTS</span> (
+  <span class="kw">SELECT</span> t.*
+  <span class="kw">FROM</span> teaching t, professor p
+  <span class="kw">WHERE</span> t.empId = p.empId <span class="kw">AND</span> p.name = <span class="str">'Ramanujam'</span>
+  <span class="kw">AND NOT EXISTS</span> (
+    <span class="kw">SELECT</span> e.*
+    <span class="kw">FROM</span> enrollment e
+    <span class="kw">WHERE</span> e.courseId = t.courseId
+    <span class="kw">AND</span> e.rollNo = s.rollNo
+  )
+);</div>
+<p>Reading: "Find students s such that there does NOT EXIST a course taught by Ramanujam that s is NOT enrolled in."</p>
+<h3>INSERT, UPDATE, DELETE</h3>
+<div class="code-block"><span class="kw">INSERT INTO</span> student <span class="kw">VALUES</span> (<span class="str">'CS05D014'</span>, <span class="str">'Mohan'</span>, <span class="str">'PhD'</span>, 2005, <span class="str">'M'</span>, 3, <span class="str">'FCS008'</span>);
+
+<span class="kw">DELETE FROM</span> professor <span class="kw">WHERE</span> startYear = 1982;
+
+<span class="kw">UPDATE</span> professor
+<span class="kw">SET</span> phone = <span class="str">'9444422605'</span>
+<span class="kw">WHERE</span> deptNo = (<span class="kw">SELECT</span> deptId <span class="kw">FROM</span> department <span class="kw">WHERE</span> name = <span class="str">'CSE'</span>);</div>
+<div class="warn-block"><div class="label">DELETE Semantics</div>The WHERE predicate is evaluated for ALL tuples BEFORE any deletions occur. This is critical — if you delete tuples that the subquery would have used, the result could differ. Always think of it as: mark all qualifying tuples, then delete all marked ones atomically.</div>`
+    },
+    {
+      title:"Aggregation",
+      html:`<h3>Aggregate Functions</h3>
+<p>Aggregate functions compute a single value from a column of values. They operate on multisets (bags), so duplicate values count multiple times unless DISTINCT is specified.</p>
+<table class="data">
+<tr><th>Function</th><th>Description</th><th>Ignores NULLs?</th></tr>
+<tr><td>COUNT(*)</td><td>Number of rows (including NULLs)</td><td>No</td></tr>
+<tr><td>COUNT(A)</td><td>Number of non-NULL values in column A</td><td>Yes</td></tr>
+<tr><td>SUM(A)</td><td>Sum of non-NULL values</td><td>Yes</td></tr>
+<tr><td>AVG(A)</td><td>Average of non-NULL values</td><td>Yes</td></tr>
+<tr><td>MAX(A), MIN(A)</td><td>Extremes of non-NULL values</td><td>Yes</td></tr>
+</table>
+<div class="concept-block"><div class="label">COUNT NULLs trick</div>To count NULLs in column C1: <code>SELECT COUNT(*) - COUNT(C1) FROM table</code>. COUNT(*) counts all rows; COUNT(C1) counts only non-NULL values. The difference is the NULL count.</div>
+<h3>GROUP BY and HAVING</h3>
+<div class="code-block"><span class="cmt">-- Total enrollment per course in even 2014, min 10 students:</span>
+<span class="kw">SELECT</span> courseId, <span class="kw">COUNT</span>(rollNo) <span class="kw">AS</span> enrollment
+<span class="kw">FROM</span> enrollment
+<span class="kw">WHERE</span> sem = <span class="str">'even'</span> <span class="kw">AND</span> year = 2014
+<span class="kw">GROUP BY</span> courseId
+<span class="kw">HAVING COUNT</span>(rollNo) >= 10;</div>
+<div class="warn-block"><div class="label">WHERE vs. HAVING</div>WHERE filters individual ROWS before grouping. HAVING filters GROUPS after grouping. In the SELECT clause of a GROUP BY query, only grouping attributes and aggregate functions may appear — no other column attributes. Non-grouping attributes in the SELECT clause require an aggregate function wrapper.</div>`
+    }
+  ]
+},
+6:{
+  title:"Advanced SQL",
+  sections:[
+    {
+      title:"Views",
+      html:`<div class="week-header"><div class="week-tag">Week 6</div><div class="week-title">Advanced SQL</div></div>
+<h3>Views (Virtual Tables)</h3>
+<p>A view is a named query stored in the DBMS catalog. When referenced in a query, it's expanded inline (or materialized). Views are NOT part of the conceptual schema — they are external schema elements.</p>
+<div class="code-block"><span class="kw">CREATE VIEW</span> profAft2K <span class="kw">AS</span>
+  (<span class="kw">SELECT</span> f.name, f.empId, f.phone
+   <span class="kw">FROM</span> professor <span class="kw">AS</span> f, department <span class="kw">AS</span> d
+   <span class="kw">WHERE</span> f.deptNo = d.deptId
+   <span class="kw">AND</span> d.name = <span class="str">'CSE'</span>
+   <span class="kw">AND</span> f.startYear >= 2000);</div>
+<h3>View Updates — Strict Conditions</h3>
+<p>Updates on views are allowed ONLY if ALL three conditions hold:</p>
+<ul>
+<li>Defined on a <strong>single base table</strong></li>
+<li>Does NOT use GROUP BY or aggregate functions</li>
+<li>Includes the <strong>primary key</strong> of the base table</li>
+</ul>
+<div class="warn-block"><div class="label">Why these restrictions?</div>If a view joins two tables, updating it could require modifying multiple base tables ambiguously. If it aggregates, no single tuple in the base corresponds to a row in the view. If it omits the primary key, you can't uniquely identify which tuple to update.</div>
+<h3>Subqueries in FROM Clause</h3>
+<p>SQL allows subqueries in the FROM clause, treated as derived/inline views:</p>
+<div class="code-block"><span class="kw">SELECT</span> deptNo
+<span class="kw">FROM</span> course
+<span class="kw">GROUP BY</span> deptNo
+<span class="kw">HAVING SUM</span>(credits) >= <span class="kw">ANY</span>
+  (<span class="kw">SELECT MAX</span>(x.totalCredits)
+   <span class="kw">FROM</span> (<span class="kw">SELECT SUM</span>(credits) <span class="kw">AS</span> totalCredits
+         <span class="kw">FROM</span> course
+         <span class="kw">GROUP BY</span> deptNo) <span class="kw">AS</span> x);</div>`
+    },
+    {
+      title:"Joins in SQL",
+      html:`<h3>Explicit JOIN Syntax in SQL</h3>
+<div class="code-block"><span class="cmt">-- Inner join (default):</span>
+<span class="kw">FROM</span> professor f <span class="kw">JOIN</span> department d <span class="kw">ON</span> f.deptNo = d.deptId
+
+<span class="cmt">-- Left outer join:</span>
+<span class="kw">FROM</span> student s <span class="kw">LEFT OUTER JOIN</span> professor p <span class="kw">ON</span> s.advisor = p.empId
+
+<span class="cmt">-- Full outer join:</span>
+<span class="kw">FROM</span> student s <span class="kw">FULL OUTER JOIN</span> professor p <span class="kw">ON</span> s.advisor = p.empId
+
+<span class="cmt">-- Natural join (uses ALL common attribute names):</span>
+<span class="kw">FROM</span> professor <span class="kw">NATURAL JOIN</span> teaching</div>
+<div class="warn-block"><div class="label">FULL OUTER JOIN with WHERE</div>A FULL OUTER JOIN R1, R2 WHERE C has a minimum result size of max(|R1|, |R2|) — at least one of the two full sides must appear. Even with a WHERE clause that eliminates some matches, the outer rows are preserved. With R1=10 rows and R2=8 rows, minimum is 18 if the WHERE condition eliminates all matches.</div>
+<h3>String Matching — LIKE</h3>
+<div class="code-block"><span class="cmt">-- % matches any substring:</span>
+<span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'%Mohan'</span>     <span class="cmt">-- ends with 'Mohan'</span>
+
+<span class="cmt">-- _ matches exactly one character:</span>
+<span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'___ nagar'</span>  <span class="cmt">-- 3 chars then ' nagar'</span>
+
+<span class="cmt">-- Escape special chars with \:</span>
+<span class="kw">WHERE</span> code <span class="kw">LIKE</span> <span class="str">'100\%'</span>      <span class="cmt">-- literal '%'</span></div>`
+    },
+    {
+      title:"Embedded SQL",
+      html:`<h3>Embedded SQL & Impedance Mismatch</h3>
+<p>SQL operates on sets/multisets of tuples. Host languages (C, Java) don't have a native set-of-records data type. This mismatch — called <strong>impedance mismatch</strong> — requires special mechanisms to bridge the two worlds.</p>
+<h3>Cursors — iterating over query results</h3>
+<p>A cursor lets you retrieve one row at a time from a multi-row query result into host language variables.</p>
+<div class="code-block"><span class="cmt">/* Declare shared variables */</span>
+EXEC SQL BEGIN DECLARE SECTION
+  char name[20], degree[6];
+EXEC SQL END DECLARE SECTION
+
+<span class="cmt">/* Declare cursor */</span>
+EXEC SQL DECLARE studInfo CURSOR FOR
+  SELECT name, degree FROM student WHERE sex = 'F';
+
+<span class="cmt">/* Open cursor — executes query, positions before first row */</span>
+EXEC SQL OPEN studInfo;
+
+<span class="cmt">/* Fetch rows one at a time */</span>
+EXEC SQL FETCH studInfo INTO :name, :degree;
+
+<span class="cmt">/* Close cursor */</span>
+EXEC SQL CLOSE studInfo;</div>
+<div class="concept-block"><div class="label">When is a cursor NOT needed?</div>When the query is guaranteed to return at most ONE row (e.g., selecting by primary key), you can use INTO directly: <code>EXEC SQL SELECT name INTO :name FROM student WHERE rollNo = :rollNo;</code></div>
+<h3>Comparison of Approaches</h3>
+<table class="data">
+<tr><th>Approach</th><th>Pros</th><th>Cons</th></tr>
+<tr><td>Embedded SQL</td><td>Compile-time syntax check; readable; easy development</td><td>Must recompile for query changes; hard to generate queries dynamically</td></tr>
+<tr><td>API-based (JDBC/ODBC)</td><td>Runtime flexibility; multiple active connections; complex apps</td><td>No compile-time check; more complex to write</td></tr>
+<tr><td>DB Language (PL/SQL)</td><td>No impedance mismatch; tight integration</td><td>New language to learn; apps not portable across DBMS vendors</td></tr>
+</table>`
+    }
+  ]
+},
+7:{
+  title:"Functional Dependencies",
+  sections:[
+    {
+      title:"FD Fundamentals",
+      html:`<div class="week-header"><div class="week-tag">Week 7</div><div class="week-title">Functional Dependencies</div></div>
+<h3>Why Functional Dependencies?</h3>
+<p>Poor schema design leads to redundancy, insertion/deletion/update anomalies. FDs provide the formal tool to detect and correct bad designs through normalization.</p>
+<div class="concept-block"><div class="label">Formal Definition</div>An FD X → Y (X determines Y) holds on schema R if: in ANY valid instance r of R, whenever two tuples t₁ and t₂ agree on X (t₁[X] = t₂[X]), they must also agree on Y (t₁[Y] = t₂[Y]).</div>
+<div class="warn-block"><div class="label">Critical Nuance</div>FDs are semantic constraints — they come from the meaning of attributes in the domain, NOT from observing a particular instance. Even if no two current tuples disagree on an FD, that doesn't mean the FD holds if the domain semantics don't support it.</div>
+<h3>Trivial vs. Non-trivial FDs</h3>
+<ul>
+<li><strong>Trivial FD</strong>: X → Y where Y ⊆ X. Always holds by definition (e.g., {A,B} → A). No information content.</li>
+<li><strong>Non-trivial FD</strong>: X → Y where Y ⊄ X. Carries actual semantic content.</li>
+<li><strong>Completely non-trivial</strong>: X → Y where X ∩ Y = ∅. Maximum information.</li>
+</ul>
+<h3>Keys expressed as FDs</h3>
+<p>If K is a key for R, then K → A holds for every A in R. The key constraint is equivalent to saying the key functionally determines all other attributes. The "if ... then" condition is vacuously true when no two tuples agree on K (since a key uniquely identifies tuples).</p>`
+    },
+    {
+      title:"Armstrong's Axioms",
+      html:`<h3>Armstrong's Axioms — deriving new FDs</h3>
+<p>Given a set F of FDs, we can derive new FDs. Armstrong's Axioms are the complete and sound basis for this derivation.</p>
+<div class="concept-block"><div class="label">Three Fundamental Rules</div>
+<strong>1. Reflexivity</strong>: If Y ⊆ X, then X → Y (trivial FDs)<br>
+<strong>2. Augmentation</strong>: If X → Y, then XZ → YZ for any Z ⊆ R<br>
+<strong>3. Transitivity</strong>: If X → Y and Y → Z, then X → Z
+</div>
+<p>From these three, you can derive additional useful rules:</p>
+<ul>
+<li><strong>Decomposition</strong>: If X → YZ, then X → Y and X → Z (split right side)</li>
+<li><strong>Union</strong>: If X → Y and X → Z, then X → YZ (merge same left side)</li>
+<li><strong>Pseudo-transitivity</strong>: If X → Y and WY → Z, then WX → Z</li>
+</ul>
+<div class="warn-block"><div class="label">Soundness vs Completeness</div><strong>Soundness</strong>: every FD derived by AA is logically implied by F (no false FDs generated). <strong>Completeness</strong>: every FD logically implied by F CAN be derived by AA (no FDs missed). Armstrong's 3 axioms are both sound AND complete.</div>
+<h3>Closure of a Set of FDs: F⁺</h3>
+<div class="formula">F⁺ = {X → Y | F ⊨ X → Y} = all FDs derivable from F using AA</div>
+<p>F⁺ can be exponentially large. Computing it directly is expensive. Instead, we compute attribute closures.</p>`
+    },
+    {
+      title:"Attribute Closure",
+      html:`<h3>Attribute Closure X⁺_F</h3>
+<div class="formula">X⁺_F = {A | X → A can be derived from F using AA}</div>
+<p>X⁺_F is all attributes that X determines (directly or transitively). Computing it is polynomial time and is the key practical tool for all normalization algorithms.</p>
+<h3>Algorithm for X⁺_F</h3>
+<div class="code-block">X₀ = X
+Repeat:
+  Xi+1 = Xi ∪ {A | there exists Y → Z in F where Y ⊆ Xi and A ∈ Z}
+Until no change (Xi+1 = Xi)
+
+Result: X⁺_F = Xi</div>
+<h3>Example</h3>
+<p>R = (rollNo, name, advisorId, advisorName, courseId, grade)<br>F = {rollNo→name, rollNo→advisorId, advisorId→advisorName, (rollNo,courseId)→grade}</p>
+<div class="code-block">{rollNo}⁺:
+  Start: {rollNo}
+  Apply rollNo→name:     {rollNo, name}
+  Apply rollNo→advisorId:{rollNo, name, advisorId}
+  Apply advisorId→advisorName: {rollNo, name, advisorId, advisorName}
+  No more FDs applicable. Result: {rollNo, name, advisorId, advisorName}
+
+{rollNo, courseId}⁺:
+  Extend {rollNo}⁺ further with courseId present:
+  Apply (rollNo,courseId)→grade: add grade
+  Result: {rollNo, name, advisorId, advisorName, courseId, grade} = R
+  → {rollNo, courseId} IS A KEY</div>
+<div class="concept-block"><div class="label">Key verification</div>K is a key of R iff K⁺ = R. K is a superkey iff K⁺ = R (but K may not be minimal). K is a candidate key iff K⁺ = R and no proper subset X ⊂ K has X⁺ = R.</div>
+<h3>Minimal Cover (Canonical Cover)</h3>
+<p>A set of FDs F' equivalent to F (same F⁺) that is in minimal form:</p>
+<ul>
+<li>Every RHS is a single attribute</li>
+<li>No redundant FDs (removing any one changes F⁺)</li>
+<li>No redundant attribute on any LHS</li>
+</ul>`
+    }
+  ]
+},
+8:{
+  title:"Normal Forms",
+  sections:[
+    {
+      title:"1NF to BCNF",
+      html:`<div class="week-header"><div class="week-tag">Week 8</div><div class="week-title">Normal Forms</div></div>
+<h3>Why Normalize?</h3>
+<p>Bad schemas have: (1) redundant data storage, (2) update anomalies, (3) insertion anomalies (can't insert dept without a student), (4) deletion anomalies (deleting last student loses dept info). Normal forms eliminate these by requiring schemas to satisfy increasingly strict FD-based conditions.</p>
+<h3>1NF — included in relation definition</h3>
+<p>Every attribute domain must consist of atomic (indivisible) values. No lists, sets, or relations as attribute values. This is the minimum requirement to even call something a "relation."</p>
+<h3>2NF — no partial dependencies</h3>
+<div class="concept-block"><div class="label">2NF Definition</div>R is in 2NF if every non-prime attribute is <strong>fully functionally dependent</strong> on every key of R. In other words: no non-prime attribute depends on just a PART of any key.</div>
+<p><strong>Prime attribute</strong>: member of some candidate key. <strong>Non-prime attribute</strong>: not a member of any candidate key.</p>
+<p>2NF violations only occur when there is a composite key — if all keys are single attributes, 2NF is automatically satisfied.</p>
+<div class="code-block">book(authorName, title, authorAffiliation, ISBN, publisher, pubYear)
+Keys: {authorName, title} and {ISBN}
+FD: authorName → authorAffiliation (partial dep on key 1)
+→ NOT in 2NF!
+
+Fix:
+  book(authorName, title, ISBN, publisher, pubYear)
+  authorInfo(authorName, authorAffiliation)</div>
+<h3>3NF — no transitive dependencies</h3>
+<div class="concept-block"><div class="label">3NF Definition (equivalent forms)</div>
+R is in 3NF if it is in 2NF and no non-prime attribute transitively depends on any key.<br><br>
+<strong>Equivalent</strong>: R is in 3NF if for every non-trivial FD X → A, either (i) X is a superkey, or (ii) A is a prime attribute.
+</div>
+<h3>BCNF — strictest single-valued form</h3>
+<div class="concept-block"><div class="label">BCNF Definition</div>R is in BCNF if for every non-trivial FD X → A, X is a superkey of R. No exceptions for prime attributes. Strictly stronger than 3NF.</div>
+<div class="code-block">gradeInfo(rollNo, studName, course, grade)
+Keys: {rollNo,course}, {studName,course}
+FD: rollNo→studName, studName→rollNo (non-trivial, LHS not superkey)
+→ In 3NF (rhs is prime) but NOT in BCNF!
+
+BCNF decomposition:
+  grades(rollNo, course, grade)
+  studInfo(rollNo, studName)</div>`
+    },
+    {
+      title:"Decomposition",
+      html:`<h3>Lossless Join Property</h3>
+<div class="concept-block"><div class="label">Definition</div>A decomposition D = {R₁, R₂, ..., Rₖ} of R is lossless (non-additive) wrt F if for every valid instance r: r = π_R1(r) ⋈ π_R2(r) ⋈ ... ⋈ π_Rk(r). No spurious tuples appear when you join the projections back together.</div>
+<h3>Quick Test for Binary Decomposition</h3>
+<p>Decomposing R into R₁ and R₂ is lossless wrt F iff:</p>
+<div class="formula">R₁ ∩ R₂ → (R₁ − R₂) ∈ F⁺  OR  R₁ ∩ R₂ → (R₂ − R₁) ∈ F⁺</div>
+<p>The common attributes of R₁ and R₂ must functionally determine the remaining attributes in at least one of the two relations.</p>
+<h3>Dependency Preservation</h3>
+<p>Decomposition preserves dependencies if you can enforce all original FDs by checking them individually in the sub-relations, without needing to join.</p>
+<div class="warn-block"><div class="label">BCNF vs 3NF Trade-off</div>A lossless, dependency-preserving decomposition into BCNF is NOT always possible. A lossless, dependency-preserving decomposition into 3NF is ALWAYS possible (using the 3NF synthesis algorithm). This is a fundamental theorem. BCNF eliminates more redundancy but may sacrifice dependency preservation.</div>
+<h3>BCNF Decomposition Algorithm</h3>
+<div class="code-block">D = {R}  // Start with the full schema
+while ∃ Ri in D not in BCNF:
+    find FD X → A in Ri that violates BCNF (X not a superkey)
+    replace Ri with:
+        Ri1 = Ri − {A}   (all attributes except A)
+        Ri2 = X ∪ {A}    (determining attrs + A)</div>
+<p>This always produces a lossless decomposition (Ri1 ∩ Ri2 = X, Ri2 − Ri1 = {A}, X → A). But may not preserve all dependencies.</p>`
+    },
+    {
+      title:"4NF & 5NF",
+      html:`<h3>Multi-Valued Dependencies (MVDs)</h3>
+<p>MVDs arise when a relation records two or more independent multi-valued facts about an entity together in one table — causing combinatorial redundancy even without any FD violations.</p>
+<div class="code-block">studCoursesAndFriends(rollNo, courseNo, frndEmailAddr)
+
+If (CS05B007, CS370, shyam@gmail.com) exists AND
+   (CS05B007, CS376, radha@yahoo.com) exists,
+THEN the following MUST also exist:
+   (CS05B007, CS376, shyam@gmail.com)
+   (CS05B007, CS370, radha@yahoo.com)
+
+This is MVD: rollNo →→ courseNo and rollNo →→ frndEmailAddr</div>
+<div class="concept-block"><div class="label">MVD Definition</div>X →→ Y holds on R(X,Y,Z) if: for any two tuples agreeing on X, swapping their Y-values produces tuples that must also be in the relation. Every FD X → Y implies MVD X →→ Y (MVDs generalize FDs).</div>
+<h3>4NF</h3>
+<div class="concept-block"><div class="label">4NF Definition</div>R is in 4NF if it is in BCNF and for every non-trivial MVD X →→ A, X must be a superkey.</div>
+<p>MVD X →→ Y is trivial if Y ⊆ X or R = X ∪ Y. Fix: decompose into {XY, XZ} — a lossless decomposition.</p>
+<h3>5NF (Project-Join Normal Form)</h3>
+<p>5NF deals with <strong>join dependencies</strong> — cases where a relation can be losslessly decomposed into 3 or more projections but not into any 2. A JD *(R₁, R₂, ..., Rₖ) holds if r = ⋈(π_Ri(r)) for all valid instances. 5NF: R is in 5NF if for every non-trivial JD *(R₁,...,Rₖ), each Rᵢ is a superkey of R.</p>`
+    }
+  ]
+},
+9:{
+  title:"File Organization & Indexing",
+  sections:[
+    {
+      title:"Disk & File Basics",
+      html:`<div class="week-header"><div class="week-tag">Week 9</div><div class="week-title">File Organization & Indexing</div></div>
+<h3>Disk Structure</h3>
+<p>Data ultimately lives on magnetic disk. Understanding disk structure is essential for I/O cost analysis.</p>
+<ul>
+<li><strong>Platters</strong> — rotating magnetic disks on a spindle, ~7000–10000 RPM</li>
+<li><strong>Tracks</strong> — circular recording paths on each surface (~10,000/inch)</li>
+<li><strong>Sector</strong> — smallest physically addressable unit</li>
+<li><strong>Block</strong> — unit of data transfer (½KB to 8KB); RDBMS controls this, not the OS</li>
+<li><strong>Cylinder</strong> — all tracks at the same radius across all platters</li>
+</ul>
+<h3>Disk Access Time</h3>
+<div class="formula">Access Time = Seek Time + Rotational Delay + Transfer Time</div>
+<table class="data">
+<tr><th>Component</th><th>Typical Value</th><th>Notes</th></tr>
+<tr><td>Seek time</td><td>~12–14 ms</td><td>Moving arm to correct track</td></tr>
+<tr><td>Rotational delay</td><td>~3–4 ms avg</td><td>Waiting for block to come under head</td></tr>
+<tr><td>Transfer time</td><td>~1 ms</td><td>Reading the block itself</td></tr>
+</table>
+<h3>File Organizations</h3>
+<table class="data">
+<tr><th>Organization</th><th>Insert</th><th>Lookup by key</th><th>Range search</th></tr>
+<tr><td>Heap file</td><td>O(1) — append to end</td><td>O(b) — full scan</td><td>O(b) — full scan</td></tr>
+<tr><td>Sorted/Sequential</td><td>Expensive — disturbs order; use aux file + periodic merge</td><td>O(log b) — binary search</td><td>Excellent</td></tr>
+<tr><td>Hashed</td><td>O(1) amortized</td><td>O(1) for hash field</td><td>Poor — no ordering</td></tr>
+</table>
+<div class="concept-block"><div class="label">Blocking Factor</div>BF = floor(B / r) where B = block size, r = record length. This is the max records per block. For unspanned organization, BF = floor(B/r), NOT ceil(B/r). Ceil would allow records to span blocks.</div>`
+    },
+    {
+      title:"Hashing",
+      html:`<h3>Static Hashing</h3>
+<p>Hash function h maps hashing field values to bucket numbers 0 to M-1. Overflow chains handle buckets that exceed capacity.</p>
+<p>Problem: if data grows beyond capacity C = r*M, long overflow chains degrade performance to O(n). If data is far below C, disk space is wasted.</p>
+<h3>Extendible Hashing</h3>
+<p>Uses a <strong>directory</strong> of pointers to data buckets. The directory size doubles when needed. Only the overflowing bucket is split — not all buckets.</p>
+<ul>
+<li><strong>Global depth</strong> d: number of trailing bits used to index the directory (2^d entries)</li>
+<li><strong>Local depth</strong> of bucket: number of bits that determine uniquely which records go in this bucket</li>
+<li>When inserting and bucket overflows:</li>
+  <ul>
+  <li>If local depth &lt; global depth: split the bucket, create a split image, update directory pointers. No directory doubling.</li>
+  <li>If local depth = global depth: double the directory first, then split.</li>
+  </ul>
+</ul>
+<h3>Linear Hashing</h3>
+<p>No directory structure needed. Uses a family of hash functions h₀, h₁, h₂,... where hᵢ(x) = x mod (2ⁱ·M). Maintains a split pointer N that advances linearly through buckets.</p>
+<ul>
+<li>On any overflow anywhere: insert into overflow chain; split bucket N (regardless of where overflow occurred)</li>
+<li>After all M buckets split: advance to next round, use hᵢ₊₁</li>
+<li>To insert/retrieve: compute hᵢ(x); if result &lt; N, use hᵢ₊₁(x) instead (that bucket already split)</li>
+</ul>
+<div class="concept-block"><div class="label">Key Insight</div>hᵢ(x) = k implies hᵢ₊₁(x) = k or M+k. Records in bucket k split to either stay in k or move to the new bucket M+k. This follows from the modular arithmetic property.</div>`
+    },
+    {
+      title:"Index Structures",
+      html:`<h3>Types of Indexes</h3>
+<table class="data">
+<tr><th>Index Type</th><th>Built on</th><th>File requirement</th></tr>
+<tr><td>Primary Index</td><td>Ordering key field of the data file</td><td>File must be sorted on this field</td></tr>
+<tr><td>Clustering Index</td><td>Ordering non-key field of the data file</td><td>File must be sorted on this field; multiple records per distinct value</td></tr>
+<tr><td>Secondary Index</td><td>Any non-ordering field</td><td>None — file can be unsorted</td></tr>
+</table>
+<h3>Primary Index</h3>
+<p>One index entry per data file block. Entry format: (first OKF value in block, block pointer). Index file is much smaller than data file — binary search on index first, then one data block access.</p>
+<div class="formula">bi = ⌈b / BFi⌉ where BFi = B / (V + P)</div>
+<p>Max block accesses: ⌈log₂ bᵢ⌉ + 1 (binary search on index + 1 data block)</p>
+<h3>Secondary Index (non-ordering key field)</h3>
+<p>One index entry per record (not per block) for key fields. For non-key fields, use an extra level of indirection — index entry points to a block of record pointers, which then point to actual records.</p>
+<p>Secondary indexes are critical for access patterns that don't match the primary ordering. They provide huge speedup over full file scan.</p>
+<h3>Multi-level Indexes</h3>
+<p>Since the index itself is an ordered file, we can build another index on top of it! Keep adding levels until the top-level index fits in ONE block. Then:</p>
+<div class="formula">Block accesses = height + 1 (height = number of index levels; +1 for data block)</div>
+<p>For a data file with 9500 blocks: single-level: 7 accesses. Two-level: 3 accesses. Without any index: 14 accesses.</p>`
+    }
+  ]
+},
+10:{
+  title:"B⁺-Trees & RAID",
+  sections:[
+    {
+      title:"B⁺-Tree Structure",
+      html:`<div class="week-header"><div class="week-tag">Week 10</div><div class="week-title">B⁺-Trees & RAID</div></div>
+<h3>B⁺-Tree Overview</h3>
+<p>Dynamic, balanced tree index structure that self-adjusts on insert/delete. Every node is exactly one disk block. All leaf nodes are at the same depth (perfectly balanced). Leaf nodes are linked as a sorted linked list for range queries.</p>
+<h3>Node Structure</h3>
+<div class="two-col">
+<div class="mini-card"><h4>Internal Nodes</h4><p>Order m: max m tree pointers, m-1 key values. Min ⌈m/2⌉ pointers (except root: min 2). Keys guide search: P₁ points to subtree with keys ≤ K₁; Pᵢ points to Kᵢ₋₁ &lt; key ≤ Kᵢ; last pointer for key &gt; last key.</p></div>
+<div class="mini-card"><h4>Leaf Nodes</h4><p>Order mleaf: max mleaf (key, record-pointer) pairs. Min ⌈mleaf/2⌉. One block pointer to next leaf (linked list). Record pointers point to actual data records on disk.</p></div>
+</div>
+<h3>Order Calculation</h3>
+<div class="code-block">Given: B = block size, V = index field size, P = block pointer, Pr = record pointer
+
+Internal node order m:
+  m·P + (m-1)·V ≤ B  →  m ≤ (B + V) / (P + V)
+
+Leaf node order mleaf:
+  mleaf·(Pr + V) + P ≤ B  →  mleaf ≤ (B - P) / (Pr + V)
+
+Example: B=512, V=8, P=6, Pr=7
+  Internal: 14m ≤ 520  →  m ≤ 37
+  Leaf: 15·mleaf ≤ 506  →  mleaf ≤ 33</div>
+<div class="warn-block"><div class="label">Distinction</div>The order calculation for internal nodes uses BLOCK pointers (tree pointers). The order for leaf nodes uses RECORD pointers (pointing to data). These are different sizes, hence different orders.</div>`
+    },
+    {
+      title:"B⁺-Tree Operations",
+      html:`<h3>Insertion into B⁺-Trees</h3>
+<p>Always insert into the appropriate leaf. Overflow → split the node.</p>
+<div class="code-block">Leaf overflow: split at j = ⌈(mleaf+1)/2⌉
+  First j entries stay in original node
+  Entries j+1... go to new node
+  j-th key VALUE IS COPIED UP to parent (still in both leaf and parent)
+
+Internal node overflow: split at j = ⌈(m+1)/2⌉
+  Entries up to Pⱼ stay in original
+  j-th key VALUE IS MOVED UP to parent (not in child anymore)
+  Pⱼ₊₁ and rest go to new node</div>
+<div class="concept-block"><div class="label">Key difference: copy-up vs push-up</div>At leaf level, the split key is COPIED to the parent (remains in the leaf linked list). At internal node level, the split key is MOVED to the parent (no longer in the node). This preserves the sorted linked list of leaf nodes.</div>
+<h3>Deletion from B⁺-Trees</h3>
+<ol>
+<li>Delete entry from the leaf node</li>
+<li>If the key appears in an internal node as a separator, update it with the next key in the leaf list</li>
+<li>If underflow (below ⌈mleaf/2⌉): try to redistribute from left sibling; if impossible, try right sibling; if impossible, merge with a sibling and remove the separator key from parent</li>
+<li>If parent underflows after merge: recursively handle — may cause height reduction</li>
+</ol>
+<h3>Advantages and Disadvantages</h3>
+<ul>
+<li>+ Any record accessible in equal block accesses (height + 1)</li>
+<li>+ Range queries efficient via leaf linked list</li>
+<li>+ Less height since only keys stored in internal nodes (vs B-trees which also store data pointers)</li>
+<li>− Insert/delete are complex</li>
+<li>− Root node is a "hotspot" — always accessed</li>
+</ul>`
+    },
+    {
+      title:"RAID",
+      html:`<h3>RAID — Redundant Arrays of Independent Disks</h3>
+<p>Two ideas: data striping (performance) + redundancy (reliability).</p>
+<h3>RAID Levels</h3>
+<table class="data">
+<tr><th>Level</th><th>Striping</th><th>Redundancy</th><th>Key Characteristic</th></tr>
+<tr><td>RAID-0</td><td>Block-level</td><td>None</td><td>Max performance, zero fault tolerance</td></tr>
+<tr><td>RAID-1</td><td>None</td><td>Mirroring</td><td>Each disk has a duplicate. 50% overhead. Very high reliability.</td></tr>
+<tr><td>RAID-3</td><td>Byte-level</td><td>Dedicated parity disk</td><td>One parity disk for all data disks</td></tr>
+<tr><td>RAID-4</td><td>Block-level</td><td>Dedicated parity disk</td><td>Parity disk bottleneck on writes</td></tr>
+<tr><td>RAID-5</td><td>Block-level</td><td>Distributed parity</td><td>Parity distributed across disks — uniform wear</td></tr>
+<tr><td>RAID-6</td><td>Block-level</td><td>Double distributed parity</td><td>Tolerates 2 simultaneous disk failures</td></tr>
+</table>
+<h3>Parity-based Recovery</h3>
+<p>XOR-based parity: for N data disks, the i-th bit of the parity block = XOR of i-th bits across all data blocks. If disk k fails: XOR all surviving disks with the parity block to reconstruct disk k's data.</p>
+<div class="concept-block"><div class="label">Distributed vs Dedicated Parity</div>Dedicated parity (RAID-4): parity disk updated on every write → bottleneck, ages faster. Distributed parity (RAID-5): each disk serves as parity disk for a subset of data → uniform disk usage, no bottleneck.</div>`
+    }
+  ]
+},
+11:{
+  title:"Query Processing & Optimization",
+  sections:[
+    {
+      title:"Selection & Sorting",
+      html:`<div class="week-header"><div class="week-tag">Week 11</div><div class="week-title">Query Processing & Optimization</div></div>
+<h3>Selection with Conditions</h3>
+<p>The query optimizer chooses the cheapest algorithm for each operator. For selection:</p>
+<ul>
+<li>If index on the attribute: use the index (especially for high selectivity)</li>
+<li>No index: full file scan</li>
+<li>Conjunctive conditions: choose the most selective single attribute with an index; retrieve records; check remaining conditions</li>
+</ul>
+<div class="concept-block"><div class="label">Predicate Selectivity</div>Selectivity s = (records satisfying condition) / (total records). Lower = more selective. Key attribute condition: s = 1/n. Non-key attribute: s = 1/(distinct values). The optimizer estimates these from stored statistics and chooses the most selective predicate to use the index on.</div>
+<h3>External Merge Sort</h3>
+<p>Sorting a file larger than memory requires external sorting. Uses merge-sort principle.</p>
+<div class="code-block">Given: n blocks of data, m blocks of buffer memory
+
+Sort Phase:
+  Create r = ⌈n/m⌉ sorted runs (each m blocks sorted in-memory)
+  Cost: 2n block accesses (n reads + n writes)
+
+Merge Phase:
+  Degree of merge d: 2 ≤ d ≤ m-1
+  Iterations: ⌈log_d r⌉
+  Each iteration: reads entire file, writes entire file = 2n accesses
+  Total merge cost: 2n · ⌈log_d r⌉
+
+Overall cost: 2n + 2n·⌈log_d r⌉ = 2n(1 + ⌈log_d r⌉) block accesses</div>
+<p>Increasing buffer size: more records per run (fewer runs) → fewer merge iterations. Increasing degree of merge: fewer iterations but same run count.</p>`
+    },
+    {
+      title:"Join Algorithms",
+      html:`<h3>Nested Loop Join</h3>
+<div class="code-block">R: b₁ blocks, S: b₂ blocks, Buffer: m blocks
+Buffer usage: (m-2) for outer R, 1 for S, 1 for result
+
+Cost = b₁ + ⌈b₁/(m-2)⌉ · b₂   (R in outer loop)
+     = b₂ + ⌈b₂/(m-2)⌉ · b₁   (S in outer loop)
+
+Always put the SMALLER file in the outer loop!</div>
+<h3>Single Loop Join (Index Nested Loop)</h3>
+<p>If there's an index on the join attribute of one relation:</p>
+<div class="formula">Cost = b₁ + |distinct(R.A)| · h_B(S)  where h_B(S) = index access cost for S on attribute B</div>
+<p>Join selection factor matters: if 95% of R records don't match any S record, looping over S and probing R's index is far better than the reverse.</p>
+<h3>Hash Join</h3>
+<p>For equi-join R ⋈_(R.A=S.B) S. If S fits in memory:</p>
+<ul>
+<li>Hash all S records into M buckets using hash function on B-values</li>
+<li>For each R record, hash its A-value → same bucket → check for matches</li>
+<li>Cost: b₁ + b₂ (one pass each)</li>
+</ul>
+<h3>Partition Hash Join</h3>
+<p>When neither file fits in memory:</p>
+<div class="code-block">Phase 1 (Partition): Hash R into R₁,...,Rₘ and S into S₁,...,Sₘ
+  Cost: 2(b₁ + b₂) (read + write each file)
+
+Phase 2 (Probe): For each i, join Rᵢ with Sᵢ using in-memory hash join
+  Cost: b₁ + b₂
+
+Total: 3(b₁ + b₂) + |result|</div>
+<h3>Sort-Merge Join</h3>
+<p>If both relations are already sorted on join attributes: merge them in linear time (one pass). Each record accessed once. If neither is sorted, sort first then merge — may still be cheaper than nested loop for large files.</p>`
+    },
+    {
+      title:"Query Optimization",
+      html:`<h3>Heuristic (Algebraic) Optimization</h3>
+<p>Main rule: <strong>push selections and projections down the expression tree</strong> — apply them as early as possible to reduce intermediate result sizes.</p>
+<div class="code-block">Original: π_(empId,name,phone)(σ_θ(professor × teaching × enrollment))
+
+Step 1: Break θ into parts applicable to individual tables:
+  π_(...)( σ_θ3(professor × σ_θ2(teaching) × σ_θ1(enrollment)) )
+
+Step 2: Push join condition down — convert × + σ into ⋈:
+  π_(...)( professor ⋈_θ3 (σ_θ2(teaching) ⋈_θ4 σ_θ1(enrollment)) )
+
+Step 3: Push projections — remove unneeded attributes early:
+  π_empId,name,phone(professor) ⋈ π_empId,courseId(σ_θ2(teaching))
+    ⋈ π_courseId(σ_θ1(enrollment))</div>
+<h3>Cost-Based Optimization</h3>
+<p>After heuristic rewriting, the optimizer estimates the cost of each possible physical execution plan (combination of algorithms for each operator) and chooses the minimum estimated cost plan.</p>
+<p>Cost estimates come from: file sizes (stored in catalog), index availability, selectivity estimates (histograms, value counts). The space of plans can be huge — dynamic programming is used to avoid re-evaluation.</p>
+<div class="concept-block"><div class="label">Compiled vs Ad-hoc Queries</div>Compiled queries (application programs with fixed SQL): optimization done once at compile time, results cached. Ad-hoc queries (analyst SQL): optimization must be fast enough to be worth doing before execution. Modern optimizers use adaptive techniques for complex queries.</div>`
+    }
+  ]
+},
+12:{
+  title:"Transactions & Recovery",
+  sections:[
+    {
+      title:"ACID Properties",
+      html:`<div class="week-header"><div class="week-tag">Week 12</div><div class="week-title">Transactions & Recovery</div></div>
+<h3>ACID Properties</h3>
+<table class="data">
+<tr><th>Property</th><th>Meaning</th><th>Managed by</th></tr>
+<tr><td>Atomicity</td><td>All-or-nothing: a transaction either completes fully or has zero effect on the DB</td><td>Recovery Manager</td></tr>
+<tr><td>Consistency</td><td>A transaction takes DB from one valid state to another valid state (assuming it runs in isolation)</td><td>Application programmer</td></tr>
+<tr><td>Isolation</td><td>Concurrent transactions appear to execute serially — each sees a consistent snapshot</td><td>Concurrency Control Module</td></tr>
+<tr><td>Durability</td><td>Committed transaction effects survive crashes and power failures permanently</td><td>Recovery Manager</td></tr>
+</table>
+<h3>Concurrency Anomalies</h3>
+<div class="two-col">
+<div class="mini-card"><h4>WR anomaly (Dirty Read)</h4><p>T2 reads a value written by T1, but T1 later aborts. T2 has read "dirty" data that was never committed.</p></div>
+<div class="mini-card"><h4>RW anomaly (Unrepeatable Read)</h4><p>T1 reads X, then T2 modifies and commits X, then T1 reads X again — gets a different value. T1's view is inconsistent.</p></div>
+<div class="mini-card"><h4>WW anomaly (Lost Update)</h4><p>T1 and T2 both read X, modify it, and write. One write overwrites the other's update entirely — one update is silently lost.</p></div>
+<div class="mini-card"><h4>Phantom Records</h4><p>T1 selects rows satisfying condition C. T2 inserts a new row satisfying C. T1 re-executes — gets a different result. New rows are "phantoms." Requires index locking to prevent.</p></div>
+</div>`
+    },
+    {
+      title:"Serializability",
+      html:`<h3>Schedule Equivalence</h3>
+<p>A serial schedule has no interleaving — transactions run one after another. It cannot have concurrency problems, but throughput is low. We want to find interleaved (concurrent) schedules that are equivalent to some serial schedule.</p>
+<div class="concept-block"><div class="label">Conflicting Operations</div>Two operations conflict if: they belong to different transactions AND both access the same DB item AND at least one is a WRITE. Three conflict types: R-W, W-R, W-W conflicts.</div>
+<div class="concept-block"><div class="label">Conflict Equivalence</div>Two schedules S1 and S2 are conflict-equivalent if: the relative order of every conflicting pair of operations is the same in both.</div>
+<div class="concept-block"><div class="label">Conflict Serializability</div>A schedule is conflict-serializable if it is conflict-equivalent to some serial schedule. Test: draw the precedence graph (serialization graph). Arc Tᵢ → Tⱼ if some op of Tᵢ precedes and conflicts with some op of Tⱼ. The schedule is conflict-serializable iff the precedence graph is ACYCLIC. Topological sorts give the equivalent serial orders.</div>
+<h3>Two-Phase Locking (2PL)</h3>
+<p>If all transactions follow 2PL, all resulting schedules are conflict-serializable.</p>
+<div class="concept-block"><div class="label">2PL Rule</div>A transaction has a growing phase (acquire locks only) followed by a shrinking phase (release locks only). The lock point is the moment of the first unlock. All lock requests must precede the first unlock.</div>
+<p>2PL may cause <strong>deadlocks</strong> — T1 waits for T2's lock, T2 waits for T1's. Detected via a wait-for graph (cycle = deadlock). Resolution: abort one transaction in the cycle.</p>`
+    },
+    {
+      title:"Recovery",
+      html:`<h3>Log-Based Recovery</h3>
+<p>The system log records all database operations to disk. Log entries are written BEFORE corresponding DB changes (or as specified by the logging method). On crash, the log allows reconstruction of the correct state.</p>
+<h3>Undo Logging</h3>
+<div class="code-block">Log entry: &lt;T, X, V&gt; where V = OLD value of X
+
+Rules:
+U1: Log entry &lt;T,X,V&gt; must reach disk BEFORE new value of X
+U2: &lt;COMMIT T&gt; written AFTER all modified X values reach disk
+
+Recovery: Scan log BACKWARD. For incomplete T: restore X to V.
+  Committed T: do nothing (already safely on disk by U2).</div>
+<h3>Redo Logging</h3>
+<div class="code-block">Log entry: &lt;T, X, V&gt; where V = NEW value of X
+
+Rule (WAL — Write-Ahead Logging):
+  &lt;T,X,V&gt; AND &lt;COMMIT T&gt; must both be on disk BEFORE X is written to disk.
+
+Recovery: Scan log FORWARD. For committed T: redo (write V to disk, idempotent).
+  Incomplete T: do nothing (no changes on disk by WAL).</div>
+<h3>Undo-Redo Logging</h3>
+<div class="code-block">Log entry: &lt;T, X, U, V&gt; where U = old value, V = new value
+
+Rule: &lt;T,X,U,V&gt; must be on disk before X is modified on disk.
+  &lt;COMMIT T&gt; and X changes can be in ANY order.
+
+Recovery: Redo committed (earliest first), then Undo incomplete (latest first).
+  Must do BOTH — unlike undo-only or redo-only logging.</div>
+<h3>Recoverability Hierarchy</h3>
+<table class="data">
+<tr><th>Schedule Type</th><th>Definition</th><th>Subset of</th></tr>
+<tr><td>Recoverable</td><td>T commits only after all transactions it read from have committed</td><td>All schedules</td></tr>
+<tr><td>Cascadeless (ACR)</td><td>Transactions only read values written by committed transactions</td><td>Recoverable</td></tr>
+<tr><td>Strict</td><td>No read or write of X until last writer of X has terminated (committed or aborted)</td><td>Cascadeless</td></tr>
+</table>
+<div class="warn-block"><div class="label">Independence of Serializability and Recoverability</div>These are orthogonal concepts. A serializable schedule may not be recoverable; a recoverable schedule may not be serializable. Both are required for a correct transaction system.</div>
+
+<h3>SQL Isolation Levels</h3>
+<table class="data">
+<tr><th>Level</th><th>Dirty Reads</th><th>Unrepeatable Reads</th><th>Phantoms</th></tr>
+<tr><td>READ UNCOMMITTED</td><td>May occur</td><td>May occur</td><td>May occur</td></tr>
+<tr><td>READ COMMITTED</td><td>No</td><td>May occur</td><td>May occur</td></tr>
+<tr><td>REPEATABLE READ</td><td>No</td><td>No</td><td>May occur</td></tr>
+<tr><td>SERIALIZABLE</td><td>No</td><td>No</td><td>No</td></tr>
+</table>`
+    }
+  ]
+}
+};
+
+let curWeek = 1;
+let curSec = 0;
+
+function selectWeek(w){
+  curWeek = w;
+  curSec = 0;
+  document.querySelectorAll('.week-btn').forEach((b,i)=>{
+    b.classList.toggle('active', i+1===w);
+  });
+  renderNav();
+  renderContent();
+  document.getElementById('main').scrollTop = 0;
+}
+
+function selectSec(s){
+  curSec = s;
+  document.querySelectorAll('.sec-btn').forEach((b,i)=>{
+    b.classList.toggle('active', i===s);
+  });
+  renderContent();
+  document.getElementById('main').scrollTop = 0;
+}
+
+function renderNav(){
+  const secs = weeks[curWeek].sections;
+  const nav = document.getElementById('secnav');
+  nav.innerHTML = secs.map((s,i)=>`<button class="sec-btn${i===curSec?' active':''}" onclick="selectSec(${i})">${s.title}</button>`).join('');
+}
+
+function renderContent(){
+  const sec = weeks[curWeek].sections[curSec];
+  document.getElementById('content').innerHTML = `<div class="section-content">${sec.html}</div>`;
+}
+
+selectWeek(1);
+</script>
